@@ -30,6 +30,11 @@ public class PlayerMovement : MonoBehaviour
         PlaceAt(startCell);
     }
 
+    public void Respawn()
+    {
+        PlaceAt(startCell);
+    }
+
     private void Update()
     {
         if (gameManager.Phase != GamePhase.Playing)

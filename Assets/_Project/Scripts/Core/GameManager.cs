@@ -1,10 +1,15 @@
 using System;
 using UnityEngine;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
-    public event Action<GamePhase> OnPhaseChanged;
 
+    [SerializeField] private PlayerHitDetector playerHitDetector;
+    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private float deathDuration = 1f;
+
+    public event Action<GamePhase> OnPhaseChanged;
     public GamePhase Phase { get; private set; } = GamePhase.Playing;
 
     public void SetPhase(GamePhase newPhase)
@@ -16,5 +21,33 @@ public class GameManager : MonoBehaviour
 
         Phase = newPhase;
         OnPhaseChanged?.Invoke(Phase);
+    }
+
+    private void OnEnable()
+    {
+        playerHitDetector.OnHitByHazard += HandlePlayerHit;
+    }
+
+    private void OnDisable()
+    {
+        playerHitDetector.OnHitByHazard -= HandlePlayerHit;
+    }
+
+    private void HandlePlayerHit(Hazard hazard)
+    {
+        if (Phase != GamePhase.Playing)
+        {
+            return;
+        }
+
+        StartCoroutine(DeathRoutine());
+    }
+
+    private IEnumerator DeathRoutine()
+    {
+        SetPhase(GamePhase.Dying);
+        yield return new WaitForSeconds(deathDuration);
+        playerMovement.Respawn();
+        SetPhase(GamePhase.Playing);
     }
 }

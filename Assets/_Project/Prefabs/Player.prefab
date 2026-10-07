@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4886685870914346308}
   - component: {fileID: -8795903850372714648}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,7 +48,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   gridConfig: {fileID: 11400000, guid: 04ebbf67876703146bc65b617770a2a6, type: 2}
   gameManager: {fileID: 0}
+  levelBounds: {fileID: 0}
+  visual: {fileID: 6793001609515672829}
   startCell: {x: 0, y: 0}
+  moveDuration: 0.18
 --- !u!1 &6270838801243076437
 GameObject:
   m_ObjectHideFlags: 0
@@ -182,6 +185,18 @@ PrefabInstance:
     - target: {fileID: 130974, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
       propertyPath: m_Name
       value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 412478, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 412478, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 412478, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 412478, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
       propertyPath: m_LocalPosition.x
