@@ -6,6 +6,9 @@ public class LevelBounds : MonoBehaviour
     [SerializeField] private Vector2Int minCell;
     [SerializeField] private Vector2Int maxCell;
 
+    public Vector3 WorldMin => gridConfig.CellCornerToWorld(minCell);
+    public Vector3 WorldMax => gridConfig.CellCornerToWorld(maxCell + Vector2Int.one);
+
     public bool Contains(Vector2Int cell)
     {
         return cell.x >= minCell.x && cell.x <= maxCell.x
@@ -19,8 +22,8 @@ public class LevelBounds : MonoBehaviour
             return;
         }
 
-        Vector3 min = gridConfig.CellCornerToWorld(minCell);
-        Vector3 max = gridConfig.CellCornerToWorld(maxCell + Vector2Int.one);
+        Vector3 min = WorldMin;
+        Vector3 max = WorldMax;
 
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube((min + max) * 0.5f, max - min);
