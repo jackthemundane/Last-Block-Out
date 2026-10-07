@@ -10,6 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4886685870914346308}
   - component: {fileID: -8795903850372714648}
+  - component: {fileID: 7117770274479152525}
+  - component: {fileID: 385588598274364504}
+  - component: {fileID: -6050805107994275791}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -52,6 +55,55 @@ MonoBehaviour:
   visual: {fileID: 6793001609515672829}
   startCell: {x: 0, y: 0}
   moveDuration: 0.18
+--- !u!114 &7117770274479152525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2369740440147652581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2358e6303eab4424686af623854865a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHitDetector
+--- !u!65 &385588598274364504
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2369740440147652581}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6364975, y: 2.7523859, z: 0.55079365}
+  m_Center: {x: 0.030231476, y: 1.3736767, z: -0.016302586}
+--- !u!114 &-6050805107994275791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2369740440147652581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c69208a055b590f48aa6b5e82d452807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  movement: {fileID: -8795903850372714648}
+  visual: {fileID: 6793001609515672829}
+  stopGraceTime: 0.05
+  sprintSpeed: 1.8
 --- !u!1 &6270838801243076437
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,6 +288,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 412478, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9561948, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 18bb69cd1c84d714fa718d1c2777bf0f, type: 2}
+    - target: {fileID: 9561948, guid: cf0f33d2a32f159499351bdc8d15d958, type: 3}
+      propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

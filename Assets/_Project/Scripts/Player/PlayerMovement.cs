@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -11,7 +12,6 @@ public class PlayerMovement : MonoBehaviour
 
     private IPlayerInput input;
     private Vector2Int currentCell;
-
     private bool isMoving;
     private float moveTimer;
     private Vector3 moveFrom;
@@ -19,6 +19,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector2Int bufferedDirection;
 
     public Vector2Int CurrentCell => currentCell;
+
+    public event Action OnMoveStarted;
+    public event Action OnMoveFinished;
 
     private void Awake()
     {
@@ -76,6 +79,7 @@ public class PlayerMovement : MonoBehaviour
         moveTimer = 0f;
         isMoving = true;
         currentCell = nextCell;
+        OnMoveStarted?.Invoke();
     }
 
     private void UpdateMove()
@@ -89,12 +93,17 @@ public class PlayerMovement : MonoBehaviour
         if (t >= 1f)
         {
             isMoving = false;
+            OnMoveFinished?.Invoke();
         }
     }
 
     private void PlaceAt(Vector2Int cell)
     {
-        isMoving = false;
+        if (isMoving)
+        {
+            isMoving = false;
+            OnMoveFinished?.Invoke();
+        }
         bufferedDirection = Vector2Int.zero;
         currentCell = cell;
         transform.position = gridConfig.CellToWorld(cell);
