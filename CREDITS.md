@@ -54,13 +54,10 @@ Credit packs as a whole rather than every mesh.
 
 | Pack | Author | Source / URL | Licence | Used for | Added |
 |---|---|---|---|---|---|
-| POLYGON Sci-Fi City | Synty Studios | *store URL* | *`SYNTY` / `ASSET-STORE`* | Streets, roads, sidewalks, city buildings, vehicles | *date* |
-| POLYGON Construction | Synty Studios | *store URL* | *`SYNTY` / `ASSET-STORE`* | Construction site section: cranes, scaffolding, barriers, beams | *date* |
-| POLYGON Kaiju | Synty Studios | *store URL* | *`SYNTY` / `ASSET-STORE`* | Kaiju, kaiju destruction / debris | *date* |
-| POLYGON Mech Pack | Synty Studios | *store URL* | *`SYNTY` / `ASSET-STORE`* | Mech fighting the kaiju | *date* |
-
-Add a row here the moment any other pack is imported (e.g. a Simple pack for lane hazards, or
-a character pack if the civilians come from somewhere else).
+| POLYGON Sci-Fi City | Synty Studios | https://syntystore.com/ | *`SYNTY` / `ASSET-STORE`* | Streets, roads, sidewalks, city buildings, vehicles | 10/07/2026 |
+| POLYGON Construction | Synty Studios | https://syntystore.com/ | *`SYNTY` / `ASSET-STORE`* | Construction site section: cranes, scaffolding, barriers, beams | 10/07/2026 |
+| POLYGON Kaiju | Synty Studios | https://syntystore.com/ | *`SYNTY` / `ASSET-STORE`* | Kaiju, kaiju destruction / debris | 10/07/2026 |
+| POLYGON Mech Pack | Synty Studios | https://syntystore.com/ | *`SYNTY` / `ASSET-STORE`* | Mech fighting the kaiju | 10/07/2026 |
 
 ## Characters
 
@@ -69,7 +66,7 @@ so the pack table stays accurate.
 
 | Prefab in project | Source pack | Notes | Added |
 |---|---|---|---|
-| `SK_Character_*` | *pack name* | Base civilian models for randomized spawns | *date* |
+| `SK_Character_*` | *pack name* | Base civilian models for randomized spawns | 10/07/2026 |
 
 ## Original models
 
@@ -83,7 +80,7 @@ so the pack table stays accurate.
 
 | File in project | Source / URL | Author | Licence | Modifications | Added |
 |---|---|---|---|---|---|
-| `M_Water` *(planned)* | Original (URP Shader Graph) | Mike Taylor | `ORIGINAL` | Scrolling UV water for the docks | *date* |
+| `M_Water` *(planned)* | Original (URP Shader Graph) | Mike Taylor | `ORIGINAL` | Scrolling UV water for the docks | 10/07/2026 |
 
 ## Shaders
 

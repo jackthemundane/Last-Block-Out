@@ -6,6 +6,9 @@ public class LevelBounds : MonoBehaviour
     [SerializeField] private Vector2Int minCell;
     [SerializeField] private Vector2Int maxCell;
 
+    public Vector2Int MinCell => minCell;
+    public Vector2Int MaxCell => maxCell;
+
     public Vector3 WorldMin => gridConfig.CellCornerToWorld(minCell);
     public Vector3 WorldMax => gridConfig.CellCornerToWorld(maxCell + Vector2Int.one);
 
@@ -13,6 +16,8 @@ public class LevelBounds : MonoBehaviour
     {
         return cell.x >= minCell.x && cell.x <= maxCell.x
             && cell.y >= minCell.y && cell.y <= maxCell.y;
+
+
     }
 
     private void OnDrawGizmos()

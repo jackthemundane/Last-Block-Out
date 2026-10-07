@@ -17,4 +17,9 @@ public class GridConfig : ScriptableObject
     {
         return new Vector3(cell.x * cellSize, 0f, cell.y * cellSize);
     }
+
+    public int WorldToRow(float worldZ)
+    {
+        return Mathf.RoundToInt(worldZ / cellSize);
+    }
 }

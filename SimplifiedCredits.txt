@@ -1,0 +1,3 @@
+Packs
+Synty
+POLYGON_Mech_Unity_2022_3_v1_3_2.unitypackage   POLYGON_Kaiju_Unity_2022_3_v1_1_2.unitypackage   POLYGON_SciFi_City_Unity_2022_3_v1_3_4.unitypackage   POLYGON_City_Unity_2022_3_v1_12_5.unitypackage   POLYGON_City_Characters_Unity_2022_3_v1_3_2.unitypackage   ANIMATION_Base_Locomotion_Unity_2021_1_v1_1_3.unitypackage   ANIMATION_Idles_Unity_2021_3_v1_1_2.unitypackage
