@@ -33,7 +33,23 @@ public class LaneRow : MonoBehaviour
 
     private void Start()
     {
+        Prewarm();
         spawnTimer = NextInterval();
+    }
+
+    private void Prewarm()
+    {
+        if (rowType != RowType.Traffic || hazardPrefabs.Length == 0)
+        {
+            return;
+        }
+
+        float distanceAlong = NextInterval() * speed;
+        while (distanceAlong < TravelDistance())
+        {
+            SpawnHazard(distanceAlong);
+            distanceAlong += NextInterval() * speed;
+        }
     }
 
     private void Update()
@@ -58,7 +74,15 @@ public class LaneRow : MonoBehaviour
         return Random.Range(minSpawnInterval, maxSpawnInterval);
     }
 
-    private void SpawnHazard()
+    private float TravelDistance()
+    {
+        LevelBounds bounds = layout.LevelBounds;
+        int margin = layout.SpawnMarginCells;
+        int columnsToTravel = bounds.MaxCell.x - bounds.MinCell.x + 2 * margin;
+        return columnsToTravel * layout.GridConfig.CellSize;
+    }
+
+    private void SpawnHazard(float distanceAlong = 0f)
     {
         GridConfig grid = layout.GridConfig;
         LevelBounds bounds = layout.LevelBounds;
@@ -68,15 +92,13 @@ public class LaneRow : MonoBehaviour
             ? bounds.MinCell.x - margin
             : bounds.MaxCell.x + margin;
 
-        Vector3 spawnPosition = grid.CellToWorld(new Vector2Int(startColumn, RowIndex));
         Vector3 moveDirection = direction == LaneDirection.East ? Vector3.right : Vector3.left;
-
-        int columnsToTravel = bounds.MaxCell.x - bounds.MinCell.x + 2 * margin;
-        float travelDistance = columnsToTravel * grid.CellSize;
+        Vector3 spawnPosition = grid.CellToWorld(new Vector2Int(startColumn, RowIndex))
+            + moveDirection * distanceAlong;
 
         Hazard prefab = hazardPrefabs[Random.Range(0, hazardPrefabs.Length)];
         Hazard hazard = Instantiate(prefab, spawnPosition, Quaternion.identity, transform);
-        hazard.Launch(moveDirection, speed, travelDistance);
+        hazard.Launch(moveDirection, speed, TravelDistance() - distanceAlong);
     }
 
     private void OnValidate()
