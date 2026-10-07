@@ -112,3 +112,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Synty packs: re-import from the store, never edit inside these folders
+/[Aa]ssets/[Tt]hird[Pp]arty/[Ss]ynty/
+/[Aa]ssets/[Tt]hird[Pp]arty/[Ss]ynty.meta
