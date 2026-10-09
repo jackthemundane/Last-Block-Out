@@ -52,9 +52,11 @@ MonoBehaviour:
   gridConfig: {fileID: 11400000, guid: 04ebbf67876703146bc65b617770a2a6, type: 2}
   gameManager: {fileID: 0}
   levelBounds: {fileID: 0}
+  laneLayout: {fileID: 0}
   visual: {fileID: 6793001609515672829}
   startCell: {x: 0, y: 0}
   moveDuration: 0.18
+  hitDetector: {fileID: 7117770274479152525}
 --- !u!114 &7117770274479152525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,7 +109,7 @@ MonoBehaviour:
   movement: {fileID: -8795903850372714648}
   visual: {fileID: 6793001609515672829}
   stopGraceTime: 0.05
-  sprintSpeed: 1.8
+  sprintSpeed: 0.9
 --- !u!1 &6270838801243076437
 GameObject:
   m_ObjectHideFlags: 0

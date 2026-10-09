@@ -6,9 +6,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private GridConfig gridConfig;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private LevelBounds levelBounds;
+    [SerializeField] private LaneLayout laneLayout;
     [SerializeField] private Transform visual;
     [SerializeField] private Vector2Int startCell;
     [SerializeField] private float moveDuration = 0.18f;
+    [SerializeField] private PlayerHitDetector hitDetector;
 
     private IPlayerInput input;
     private Vector2Int currentCell;
@@ -16,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private float moveTimer;
     private Vector3 moveFrom;
     private Vector3 moveTo;
+    private LaneMover landingPlatform;
     private Vector2Int bufferedDirection;
 
     public Vector2Int CurrentCell => currentCell;
@@ -63,6 +66,22 @@ public class PlayerMovement : MonoBehaviour
             bufferedDirection = Vector2Int.zero;
             TryStartMove(next);
         }
+
+        if (!isMoving)
+        {
+            RidePlatform();
+        }
+    }
+
+    private void RidePlatform()
+    {
+        if (!hitDetector.TryGetPlatform(out LaneMover platform))
+        {
+            return;
+        }
+
+        transform.position += platform.Velocity * Time.deltaTime;
+        currentCell.x = gridConfig.WorldToColumn(transform.position.x);
     }
 
     private void TryStartMove(Vector2Int direction)
@@ -77,6 +96,14 @@ public class PlayerMovement : MonoBehaviour
 
         moveFrom = transform.position;
         moveTo = gridConfig.CellToWorld(nextCell);
+        Vector3 searchPoint = moveTo;
+
+        if (laneLayout.TryGetRow(nextCell.y, out LaneRow row))
+        {
+            searchPoint -= row.Velocity * moveDuration;
+        }
+
+        hitDetector.TryGetPlatformAt(searchPoint, out landingPlatform);
         moveTimer = 0f;
         isMoving = true;
         currentCell = nextCell;
@@ -89,11 +116,18 @@ public class PlayerMovement : MonoBehaviour
         float t = Mathf.Clamp01(moveTimer / moveDuration);
         float eased = 1f - (1f - t) * (1f - t);
 
+        if (landingPlatform != null)
+        {
+            moveTo.x = landingPlatform.transform.position.x;
+        }
+
         transform.position = Vector3.Lerp(moveFrom, moveTo, eased);
 
         if (t >= 1f)
         {
             isMoving = false;
+            currentCell.x = gridConfig.WorldToColumn(transform.position.x);
+            landingPlatform = null;
             OnMoveFinished?.Invoke();
         }
     }
@@ -106,6 +140,7 @@ public class PlayerMovement : MonoBehaviour
             OnMoveFinished?.Invoke();
         }
         bufferedDirection = Vector2Int.zero;
+        landingPlatform = null;
         currentCell = cell;
         transform.position = gridConfig.CellToWorld(cell);
     }

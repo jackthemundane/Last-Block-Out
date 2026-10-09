@@ -2294,6 +2294,7 @@ MonoBehaviour:
   playerHitDetector: {fileID: 652437799}
   playerMovement: {fileID: 652437798}
   deathDuration: 1
+  laneLayout: {fileID: 1034948393}
 --- !u!1001 &613108698
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5130,7 +5131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LaneRow
   rowType: 2
   direction: 0
-  speed: 2
+  speed: 5
   minSpawnInterval: 3
   maxSpawnInterval: 5
   spawnPrefabs:
@@ -8153,6 +8154,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2040311163}
     - target: {fileID: -8795903850372714648, guid: 5dd531d2ea72e74498720235d07e80e3, type: 3}
+      propertyPath: laneLayout
+      value: 
+      objectReference: {fileID: 1034948393}
+    - target: {fileID: -8795903850372714648, guid: 5dd531d2ea72e74498720235d07e80e3, type: 3}
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 599647148}
@@ -8166,7 +8171,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8795903850372714648, guid: 5dd531d2ea72e74498720235d07e80e3, type: 3}
       propertyPath: startCell.y
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: -8795903850372714648, guid: 5dd531d2ea72e74498720235d07e80e3, type: 3}
       propertyPath: moveDuration
@@ -8206,7 +8211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4886685870914346308, guid: 5dd531d2ea72e74498720235d07e80e3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.5
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4886685870914346308, guid: 5dd531d2ea72e74498720235d07e80e3, type: 3}
       propertyPath: m_LocalRotation.w

@@ -8,6 +8,8 @@ public class LaneMover : MonoBehaviour
     private Vector3 direction = Vector3.right;
     private float travelled;
 
+    public Vector3 Velocity => direction * speed;
+
     public void Launch(Vector3 moveDirection, float moveSpeed, float distance)
     {
         direction = moveDirection.normalized;

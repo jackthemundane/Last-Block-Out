@@ -41,6 +41,12 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        if (!laneLayout.LevelBounds.Contains(playerMovement.CurrentCell))
+        {
+            StartCoroutine(DeathRoutine());
+            return;
+        }
+
         if (!laneLayout.TryGetRow(playerMovement.CurrentCell.y, out LaneRow row) || row.Type != RowType.Water)
         {
             return;

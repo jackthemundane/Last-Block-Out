@@ -27,6 +27,7 @@ public class LaneRow : MonoBehaviour
 
     public int RowIndex => layout.GridConfig.WorldToRow(transform.position.z);
     public RowType Type => rowType;
+    public Vector3 Velocity => (direction == LaneDirection.East ? Vector3.right : Vector3.left) * speed;
 
     private void Awake()
     {

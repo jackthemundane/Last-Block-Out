@@ -22,4 +22,9 @@ public class GridConfig : ScriptableObject
     {
         return Mathf.RoundToInt(worldZ / cellSize);
     }
+
+    public int WorldToColumn(float worldX)
+    {
+        return Mathf.FloorToInt(worldX / cellSize);
+    }
 }
