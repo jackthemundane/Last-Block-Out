@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerHitDetector playerHitDetector;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private float deathDuration = 1f;
+    [SerializeField] private LaneLayout laneLayout;
 
     public event Action<GamePhase> OnPhaseChanged;
     public GamePhase Phase { get; private set; } = GamePhase.Playing;
@@ -31,6 +32,26 @@ public class GameManager : MonoBehaviour
     private void OnDisable()
     {
         playerHitDetector.OnHitByHazard -= HandlePlayerHit;
+    }
+
+    private void Update()
+    {
+        if (Phase != GamePhase.Playing || playerMovement.IsMoving)
+        {
+            return;
+        }
+
+        if (!laneLayout.TryGetRow(playerMovement.CurrentCell.y, out LaneRow row) || row.Type != RowType.Water)
+        {
+            return;
+        }
+
+        if (playerHitDetector.IsOnPlatform())
+        {
+            return;
+        }
+
+        StartCoroutine(DeathRoutine());
     }
 
     private void HandlePlayerHit(Hazard hazard)

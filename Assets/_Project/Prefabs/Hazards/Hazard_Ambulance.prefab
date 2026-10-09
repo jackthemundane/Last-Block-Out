@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 1931502284326480508}
   - component: {fileID: 8649848353479598045}
   - component: {fileID: 5483852532317596775}
+  - component: {fileID: -7242221323629080376}
   m_Layer: 6
   m_Name: Hazard_Ambulance
   m_TagString: Untagged
@@ -129,6 +130,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-7242221323629080376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8295375860800778341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87b66bd3892e36a49b54f73cd5b80d99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaneMover
 --- !u!1001 &8711051052182157824
 PrefabInstance:
   m_ObjectHideFlags: 0

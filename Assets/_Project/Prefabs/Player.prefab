@@ -67,6 +67,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2358e6303eab4424686af623854865a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHitDetector
+  body: {fileID: 385588598274364504}
+  platformMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!65 &385588598274364504
 BoxCollider:
   m_ObjectHideFlags: 0

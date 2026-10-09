@@ -3,7 +3,8 @@ using UnityEngine;
 public enum RowType
 {
     Safe,
-    Traffic
+    Traffic,
+    Water
 }
 
 public enum LaneDirection
@@ -19,12 +20,13 @@ public class LaneRow : MonoBehaviour
     [SerializeField] private float speed = 10f;
     [SerializeField] private float minSpawnInterval = 1.5f;
     [SerializeField] private float maxSpawnInterval = 3f;
-    [SerializeField] private Hazard[] hazardPrefabs;
+    [SerializeField] private LaneMover[] spawnPrefabs;
 
     private LaneLayout layout;
     private float spawnTimer;
 
     public int RowIndex => layout.GridConfig.WorldToRow(transform.position.z);
+    public RowType Type => rowType;
 
     private void Awake()
     {
@@ -39,7 +41,7 @@ public class LaneRow : MonoBehaviour
 
     private void Prewarm()
     {
-        if (rowType != RowType.Traffic || hazardPrefabs.Length == 0)
+        if (rowType == RowType.Safe || spawnPrefabs.Length == 0)
         {
             return;
         }
@@ -47,14 +49,14 @@ public class LaneRow : MonoBehaviour
         float distanceAlong = NextInterval() * speed;
         while (distanceAlong < TravelDistance())
         {
-            SpawnHazard(distanceAlong);
+            Spawn(distanceAlong);
             distanceAlong += NextInterval() * speed;
         }
     }
 
     private void Update()
     {
-        if (rowType != RowType.Traffic || hazardPrefabs.Length == 0)
+        if (rowType == RowType.Safe || spawnPrefabs.Length == 0)
         {
             return;
         }
@@ -65,7 +67,7 @@ public class LaneRow : MonoBehaviour
             return;
         }
 
-        SpawnHazard();
+        Spawn();
         spawnTimer = NextInterval();
     }
 
@@ -82,7 +84,7 @@ public class LaneRow : MonoBehaviour
         return columnsToTravel * layout.GridConfig.CellSize;
     }
 
-    private void SpawnHazard(float distanceAlong = 0f)
+    private void Spawn(float distanceAlong = 0f)
     {
         GridConfig grid = layout.GridConfig;
         LevelBounds bounds = layout.LevelBounds;
@@ -96,9 +98,9 @@ public class LaneRow : MonoBehaviour
         Vector3 spawnPosition = grid.CellToWorld(new Vector2Int(startColumn, RowIndex))
             + moveDirection * distanceAlong;
 
-        Hazard prefab = hazardPrefabs[Random.Range(0, hazardPrefabs.Length)];
-        Hazard hazard = Instantiate(prefab, spawnPosition, Quaternion.identity, transform);
-        hazard.Launch(moveDirection, speed, TravelDistance() - distanceAlong);
+        LaneMover prefab = spawnPrefabs[Random.Range(0, spawnPrefabs.Length)];
+        LaneMover mover = Instantiate(prefab, spawnPosition, Quaternion.identity, transform);
+        mover.Launch(moveDirection, speed, TravelDistance() - distanceAlong);
     }
 
     private void OnValidate()
@@ -122,9 +124,12 @@ public class LaneRow : MonoBehaviour
         Vector3 min = grid.CellCornerToWorld(new Vector2Int(gizmoLayout.LevelBounds.MinCell.x, row));
         Vector3 max = grid.CellCornerToWorld(new Vector2Int(gizmoLayout.LevelBounds.MaxCell.x + 1, row + 1));
 
-        Gizmos.color = rowType == RowType.Traffic
-            ? new Color(1f, 0.3f, 0.3f, 0.35f)
-            : new Color(0.3f, 1f, 0.3f, 0.25f);
+        Gizmos.color = rowType switch
+        {
+            RowType.Traffic => new Color(1f, 0.3f, 0.3f, 0.35f),
+            RowType.Water => new Color(0.3f, 0.5f, 1f, 0.35f),
+            _ => new Color(0.3f, 1f, 0.3f, 0.25f),
+        };
 
         Vector3 size = max - min;
         size.y = 0.1f;

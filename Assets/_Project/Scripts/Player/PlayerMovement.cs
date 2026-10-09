@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2Int bufferedDirection;
 
     public Vector2Int CurrentCell => currentCell;
+    public bool IsMoving => isMoving;
 
     public event Action OnMoveStarted;
     public event Action OnMoveFinished;
